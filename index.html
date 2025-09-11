@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WhatsApp Hack</title>
+<style>
+  body {
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    font-size: 16px;
+    padding: 20px;
+  }
+  #console {
+    white-space: pre-line;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div id="console"></div>
+
+<script>
+const consoleDiv = document.getElementById("console");
+
+const lines = [
+  "[SYSTEM] Connecting to WhatsApp servers...",
+  "[SYSTEM] Bypassing encryption...",
+  "[SYSTEM] Accessing target messages...",
+  "[SYSTEM] Transferring chat history...",
+  "[SUCCESS] WhatsApp hacked successfully!",
+  "Data transferred to: C:/Users/Public/Whatsapp_Backup/192.168.45.23.log"
+];
+
+let index = 0;
+
+function typeLine(line, callback) {
+  let i = 0;
+  const interval = setInterval(() => {
+    consoleDiv.innerHTML += line.charAt(i);
+    i++;
+    if (i >= line.length) {
+      clearInterval(interval);
+      consoleDiv.innerHTML += "\n";
+      setTimeout(callback, 500);
+    }
+  }, 30); // typing speed
+}
+
+function showLines() {
+  if (index < lines.length) {
+    typeLine(lines[index], showLines);
+    index++;
+  }
+}
+
+showLines();
+</script>
+</body>
+</html>
