@@ -34,6 +34,11 @@ const lines = [
 
 let index = 0;
 
+/**
+ * Types out a single line of text to the console, character by character.
+ * @param {string} line - The line of text to be typed out.
+ * @param {function} callback - The function to be called after the line has been typed out.
+ */
 function typeLine(line, callback) {
   let i = 0;
   const interval = setInterval(() => {
@@ -47,6 +52,9 @@ function typeLine(line, callback) {
   }, 30); // typing speed
 }
 
+/**
+ * Shows all lines of text in the `lines` array, one by one.
+ */
 function showLines() {
   if (index < lines.length) {
     typeLine(lines[index], showLines);
